@@ -1,0 +1,48 @@
+
+# services:
+#   mongodb:
+#     image: mongo
+#     container_name: mongo-chat
+#     ports:
+#       - "27016:27017"
+#     volumes:
+#       - mongo-data:/data/db
+#     environment:
+#       MONGO_INITDB_ROOT_USERNAME: admin
+#       MONGO_INITDB_ROOT_PASSWORD: admin123
+
+# volumes:
+#   mongo-data:
+
+version: '3.8'
+
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"  # nginx เสิร์ฟ static
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    ports:
+      - "5000:5000"
+    environment:
+      - MONGO_URI=mongodb://admin:admin123@mongo:27017/mern-chat-app?authSource=admin
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo
+    container_name: mongo-chat
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=admin123
+
+volumes:
+  mongo-data:
