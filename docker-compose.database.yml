@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  mongo:
+    image: mongo:6
+    container_name: mongo-chat-dev
+    ports:
+      - "27016:27017"   # host:container → ใช้ 27016 บนเครื่อง
+    volumes:
+      - mongo-data-dev:/data/db
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=admin123
+
+volumes:
+  mongo-data-dev:
